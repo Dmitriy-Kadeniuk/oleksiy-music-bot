@@ -1,0 +1,4 @@
+* text=auto
+# cmd.exe ломается на батниках с LF-переносами — всегда храним и отдаём CRLF
+*.bat text eol=crlf
+*.png binary

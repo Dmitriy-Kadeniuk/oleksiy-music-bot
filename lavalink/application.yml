@@ -1,0 +1,59 @@
+# Конфиг Lavalink — аудио-сервера, который ищет и стримит музыку.
+# Слушает только локально (127.0.0.1), снаружи к нему не подключиться.
+
+server:
+  port: 2333
+  address: 127.0.0.1
+
+lavalink:
+  plugins:
+    # Плагин YouTube. Стоит свежая тестовая сборка (snapshot) от 13.11.2026 —
+    # в релизе 1.18.2 воспроизведение уже не работает. Как обновить — см. README.
+    - dependency: "dev.lavalink.youtube:youtube-plugin:e41dd95f8bd134b51e75080fb28cc805fecb431a"
+      snapshot: true
+  server:
+    # Должен совпадать с LAVALINK_PASSWORD в файле .env
+    password: "MPOG8kaedyYUEimo9bBzhgu0lfQJHx5r"
+    sources:
+      youtube: false # встроенный YouTube устарел — вместо него плагин выше
+      bandcamp: true
+      soundcloud: true
+      twitch: true
+      vimeo: true
+      nico: false
+      http: true # прямые ссылки на mp3 / радио
+      local: false
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    opusEncodingQuality: 10
+    resamplingQuality: HIGH
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
+    youtubePlaylistLoadLimit: 6 # страниц по 100 треков
+    playerUpdateInterval: 5
+    youtubeSearchEnabled: true
+    soundcloudSearchEnabled: true
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    # Порядок важен: для воспроизведения клиенты пробуются сверху вниз.
+    # Проверено 28.11.2026: играет через IOS, остальные — запасные.
+    clients:
+      - MUSIC # только поиск (ytmsearch)
+      - IOS
+      - WEB
+      - TVHTML5_SIMPLY
+      - ANDROID_VR
+      - WEBEMBEDDED
+    clientOptions:
+      IOS:
+        searching: false # с поиском через IOS бывает пустая выдача
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO
