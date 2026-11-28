@@ -1,4 +1,5 @@
 * text=auto
-# cmd.exe ломается на батниках с LF-переносами — всегда храним и отдаём CRLF
-*.bat text eol=crlf
+# cmd.exe ломается на батниках с LF-переносами. Храним байт-в-байт (CRLF),
+# иначе GitHub отдаст LF в «Download ZIP» — там конвертации нет.
+*.bat -text
 *.png binary
