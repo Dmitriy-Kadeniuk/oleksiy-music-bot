@@ -7,9 +7,9 @@ server:
 
 lavalink:
   plugins:
-    # Плагин YouTube. Стоит свежая тестовая сборка (snapshot) от 13.11.2026 —
+    # Плагин YouTube. Стоит свежая тестовая сборка (snapshot) от 05.12.2026 —
     # в релизе 1.18.2 воспроизведение уже не работает. Как обновить — см. README.
-    - dependency: "dev.lavalink.youtube:youtube-plugin:e41dd95f8bd134b51e75080fb28cc805fecb431a"
+    - dependency: "dev.lavalink.youtube:youtube-plugin:7e11ffa8e378047f92cf6f61306be769d3bddb80"
       snapshot: true
   server:
     # Должен совпадать с LAVALINK_PASSWORD в файле .env
@@ -41,13 +41,17 @@ plugins:
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
     # Порядок важен: для воспроизведения клиенты пробуются сверху вниз.
-    # Проверено 28.11.2026: играет через IOS, остальные — запасные.
+    # Проверено 11.12.2026: без входа в Google-аккаунт звук отдаёт только IOS (и то иногда 403 —
+    # бот в таком случае сам повторяет трек). ANDROID_VR без OAuth получает 403, TVHTML5_SIMPLY —
+    # «Sign in to confirm you're not a bot». Остальные — запасные на случай, если YouTube снова всё поменяет.
+    # 23.12.2026: Lavalink надо запускать с -Djava.net.preferIPv6Addresses=true (см. start.bat) —
+    # по IPv4 YouTube стал требовать вход («This video requires login»), по IPv6 играет.
     clients:
       - MUSIC # только поиск (ytmsearch)
       - IOS
+      - ANDROID_VR
       - WEB
       - TVHTML5_SIMPLY
-      - ANDROID_VR
       - WEBEMBEDDED
     clientOptions:
       IOS:

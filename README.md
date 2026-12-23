@@ -137,6 +137,10 @@ https://discord.com/oauth2/authorize?client_id=APPLICATION_ID&scope=bot+applicat
 
   Перезапусти `start.bat`. Если не помогло — попробуй поменять порядок клиентов в `clients:`
   (первым ставь тот, что указан в логе Lavalink в строке `Starting track with URL from client ...`).
+- **«This video requires login» / «Sign in to confirm you're not a bot»** — YouTube не доверяет IP-адресу хоста.
+  Обычно помечен только IPv4, поэтому `start.bat` запускает Lavalink с флагом `-Djava.net.preferIPv6Addresses=true`.
+  Если ошибка всё равно есть — проверь на https://test-ipv6.com, есть ли у провайдера IPv6. Если нет,
+  перезагрузи роутер (может смениться IP) или пусть хостит кто-то другой.
 - **«Аудио-сервер ещё не запущен»** — Lavalink стартует 5–15 секунд, подожди. Если не помогает —
   разверни окно Lavalink и посмотри ошибку.
 - **Команды не появились** — перезапусти Discord (Ctrl+R).

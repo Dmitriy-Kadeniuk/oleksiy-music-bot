@@ -142,7 +142,24 @@ lavalink.on("queueEnd", async (player) => {
   await disableNowPlaying(player.guildId, "-# ✅  Очередь закончилась — добавь ещё через `/play` или `/fav play`");
 });
 
+/**
+ * YouTube иногда отвечает 403 «через раз» — повторная попытка часто проходит.
+ * Один раз на трек тихо ставим его обратно в начало очереди: lavalink-client после ошибки
+ * сам берёт следующий трек из очереди, то есть сразу этот же.
+ */
+const retried = new Map<string, { id: string; at: number }>(); // guildId -> последний повторённый трек
+
 lavalink.on("trackError", async (player, track, payload) => {
+  const id = track?.info.identifier;
+  const last = retried.get(player.guildId);
+  const alreadyRetried = !!id && last?.id === id && Date.now() - last.at < 60_000;
+  if (track && id && "encoded" in track && track.encoded && !alreadyRetried) {
+    retried.set(player.guildId, { id, at: Date.now() });
+    player.queue.tracks.unshift(track); // синхронно, до того как lavalink-client возьмёт следующий трек
+    console.warn(`↻ «${track.info.title}» не загрузился (${payload.exception?.message?.split("\n")[2]?.trim() ?? "ошибка"}) — пробую ещё раз`);
+    return;
+  }
+
   console.warn(`Ошибка трека «${track?.info.title}»:`, payload.exception);
   // в Discord — только первая строка, без стектрейса
   const firstLine = (payload.exception?.message ?? "неизвестная ошибка").split("\n")[0];

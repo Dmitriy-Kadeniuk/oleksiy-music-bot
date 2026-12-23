@@ -58,7 +58,7 @@ if errorlevel 1 (
 )
 :jar_ok
 
-rem ================= updates from git =================
+rem ================= updates from git ===
 if not exist .git goto update_done
 where git >nul 2>nul
 if errorlevel 1 goto update_done
@@ -67,7 +67,7 @@ git pull --ff-only
 if errorlevel 1 echo  [!] Could not update automatically - starting the current version.
 :update_done
 
-rem ================= packages =================
+rem ================= packages ===
 echo Installing / updating packages...
 call npm install --no-audit --no-fund --loglevel=error
 if errorlevel 1 (
@@ -76,9 +76,9 @@ if errorlevel 1 (
   exit /b 1
 )
 
-rem ================= run =================
+rem ================= run =========
 echo Starting Lavalink (minimized window)...
-start "Lavalink" /min /d "%~dp0lavalink" "%JAVA%" -Xmx512M -jar Lavalink.jar
+start "Lavalink" /min /d "%~dp0lavalink" "%JAVA%" -Djava.net.preferIPv6Addresses=true -Xmx512M -jar Lavalink.jar
 
 echo Starting bot...
 call npm start
